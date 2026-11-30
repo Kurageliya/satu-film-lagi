@@ -7,7 +7,7 @@
   const c = cv.getContext('2d');
   const buat = (w, h) => { const k = document.createElement('canvas'); k.width = Math.max(1, Math.ceil(w)); k.height = Math.max(1, Math.ceil(h)); return k; };
   const jepit = (v, a, b) => Math.max(a, Math.min(b, v));
-  const J = ['SATU', 'FILM', 'LAGI'].map((t, i) => Huruf.susun(t, 19, 5 + i * 13));
+  const J = DATA.judul.map((t, i) => Huruf.susun(t, 19, 5 + i * 13));
   const rumput = Latar.Rumput({ x0: -1500, x1: 1500, y: 1432, dalam: 150, tinggi: 122, n: innerWidth < 760 ? 620 : 1250, warna: ['#4f6c33', '#627f3c', '#7a954a', '#9aae65', '#3f5729', '#879f53'] });
   const halimun = Latar.kabut('rgba(236,238,232,A)');
 
@@ -20,8 +20,8 @@
     W = kotak.width; H = kotak.height; D = Math.min(W < 760 ? 2 : 1.5, devicePixelRatio || 1); sempit = W < 760;
     cv.width = W * D; cv.height = H * D;
     F = sempit ? { x: 14, y: 78, w: W - 28, h: H - 78 - 74 } : { x: Math.round(W * .052), y: 88, w: Math.round(W * .896), h: H - 88 - 62 };
-    const tinggi = sempit ? 1560 : 1200; S = F.h / tinggi;
-    OY = sempit ? -100 : 262; OX = 430 - (sempit ? .6 : .665) * F.w / S;
+    const tinggi = sempit ? 1640 : 1200; S = F.h / tinggi;
+    OY = sempit ? -190 : 262; OX = 430 - (sempit ? .6 : .665) * F.w / S;
   }
   const dunia = () => ({ x0: OX, x1: OX + F.w / S, y0: OY, y1: OY + F.h / S });
   // pasang matriks dunia pada kanvas; asal = pojok kertas (bukan bingkai)
@@ -31,7 +31,7 @@
     lukisan = buat(F.w * D, F.h * D); const l = lukisan.getContext('2d'); l.setTransform(S * D, 0, 0, S * D, -OX * S * D, -OY * S * D); Latar.siang(l, dunia());
     // serat kertas lukisan
     l.setTransform(1, 0, 0, 1, 0, 0); l.globalCompositeOperation = 'overlay'; l.globalAlpha = .5; l.fillStyle = l.createPattern(serat(), 'repeat'); l.fillRect(0, 0, lukisan.width, lukisan.height);
-    garisLatar = buat(cv.width, cv.height); const g = garisLatar.getContext('2d'); keDunia(g); Latar.pensil(g, dunia()); catatan(g);
+    garisLatar = buat(cv.width, cv.height); const g = garisLatar.getContext('2d'); keDunia(g); Latar.pensil(g, dunia()); const q = dunia(); g.save(); g.beginPath(); g.rect(q.x0, q.y0, q.x1 - q.x0, q.y1 - q.y0); g.clip(); catatan(g); g.restore();
     tokohWarna = buat(cv.width, cv.height); tokohGaris = buat(cv.width, cv.height); sementara = buat(cv.width, cv.height);
     topeng = buat(cv.width / 3, cv.height / 3); sapu = 0; tikTokoh = -1;
   }
@@ -50,17 +50,23 @@
     if (!sempit) tulisPensil(g, 'angin dari kiri', 700, 1000, 32, B, .03); if (!sempit) panah(g, [702, 1020, 800, 1030, 900, 1018], B);
     tulisPensil(g, 'kabut tebal\nsampai danau', sempit ? -170 : -1010, sempit ? 1010 : 1150, 34, B, -.04);
     tulisPensil(g, 'botolnya jangan ilang', -60, 1440, 32, M, -.03); panah(g, [150, 1412, 210, 1392, 262, 1368], M);
-    tulisPensil(g, 'A①', 96, 430, 46, '#3b3b3e', 0); tulisPensil(g, 'BG', sempit ? -210 : -1080, sempit ? 1230 : 860, 40, '#3b3b3e', 0);
+    if (!sempit) { tulisPensil(g, 'gelangnya jangan lupa', 640, 1196, 32, M, -.02); panah(g, [640, 1206, 590, 1230, 552, 1262], M); }
     // tangga jarak gerak kepala
     g.fillStyle = '#3b3b3e'; g.globalAlpha = .8; Tinta.goresan(g, [[92, 470], [92, 560], [92, 660]], 2.4, 'rata');[470, 500, 516, 528, 556, 600, 660].forEach((y, i) => Tinta.goresan(g, [[i % 6 ? 80 : 70, y], [92, y], [i % 6 ? 104 : 114, y]], 2.4, 'rata')); g.globalAlpha = 1;
     tulisPensil(g, '1', 120, 478, 26, '#3b3b3e', 0); tulisPensil(g, '7', 120, 668, 26, '#3b3b3e', 0);
   }
 
+  // gelang di pergelangan kanan: manik putih, diselingi manik film yang sudah tamat
+  const bundar = (x, y, r) => { const p = []; for (let i = 0; i < 9; i++) p.push(x + Math.cos(i / 9 * 6.2832) * r, y + Math.sin(i / 9 * 6.2832) * r); return p; };
+  function gelang(k, o) {
+    const film = Isi.manik().filter(m => m.penuh).map(m => m.f.manik[0]), L = Tinta.lentur([466, 1240, 486, 1252, 508, 1266, 528, 1282, 542, 1297], false), n = 7;
+    for (let i = 0; i < n; i++) { const q = L[Math.round(i / (n - 1) * (L.length - 1))], p = bundar(q[0], q[1], 9.4), w = i % 2 ? film[(i - 1) / 2] || '#f6f0e2' : '#f6f0e2'; Tinta.bagian(k, { isi: [w, p], bayang: [['#00000030', bundar(q[0] + 3.4, q[1] + 3.6, 8)]], garis: [[2.4, [...p, p[0], p[1]], 'rata', '#2a1a14']] }, o); }
+  }
   function gambarTokoh(k, mode, t, g, datar) {
     k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, k.canvas.width, k.canvas.height); keDunia(k);
     const napas = Math.sin(t * 1.5) * 1.5, o = { mode, g, amp: mode === 'genga' ? 2.2 : .9, kertas: KERTAS, datar, tebal: sempit ? 1 : .86 };
     k.save(); k.translate(0, napas * .55); Tokoh.badan.forEach(b => Tinta.bagian(k, b, o)); k.restore();
-    Tokoh.tangan.forEach(b => Tinta.bagian(k, b, o));
+    Tokoh.tangan.forEach(b => Tinta.bagian(k, b, o)); gelang(k, o);
     k.save(); k.translate(Tokoh.poros[0], Tokoh.poros[1] + napas); k.rotate(Math.sin(t * .8) * .011); k.translate(-Tokoh.poros[0], -Tokoh.poros[1]);
     Tokoh.kepala(k, 'senyum', { ...o, kedip: t < kedipSampai, angin: Tinta.derau(t * .9, 1, 4) * 1.3 + .7, lx, ly }); k.restore();
   }
@@ -86,7 +92,7 @@
   function judul(k, maju, g) { // digambar di kanvas sendiri supaya goresan keringnya tidak melubangi lukisan
     if (maju <= 0) return;
     const th = sempit ? F.w * .142 : Math.min(F.h * .188, F.w * .09), s = th / 150, x = F.x + (sempit ? 20 : F.w * .055), y = F.y + (sempit ? 22 : F.h * .1);
-    if (!judulK || judulK.s !== s * D) { judulK = buat(480 * s * D, 600 * s * D); judulK.s = s * D; judulK.beku = []; }
+    if (!judulK || judulK.s !== s * D) { judulK = buat((Math.max(...J.map(q => q.lebar)) + 60) * s * D, 600 * s * D); judulK.s = s * D; judulK.beku = []; }
     const beres = maju >= 1; let q = judulK;
     if (beres && judulK.beku[g]) q = judulK.beku[g];
     else {
@@ -156,6 +162,6 @@
   addEventListener('resize', () => { if (innerWidth === lebarLama) return; clearTimeout(antre); antre = setTimeout(() => { lebarLama = innerWidth; ukur(); siapkan(); if (mulai) mulai = -99; tampak = true; mulaiGambar(); }, 160); });
   (document.fonts ? document.fonts.load('600 30px Klee') : Promise.resolve()).catch(() => { }).then(() => {
     lebarLama = innerWidth; ukur(); siapkan(); mulaiGambar();
-    if (!TENANG) new IntersectionObserver(e => { tampak = e[0].isIntersecting; if (tampak) mulaiGambar(); }).observe(cv);
+    if (!TENANG) new IntersectionObserver(e => { tampak = e[e.length - 1].intersectionRatio > .12; if (tampak) mulaiGambar(); }, { threshold: [0, .12, .2] }).observe(cv);
   });
 })();

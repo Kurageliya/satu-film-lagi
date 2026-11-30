@@ -1,29 +1,32 @@
 # Satu Film Lagi
 
-Daftar tontonan dalam bentuk berkas produksi anime: kertas genga, kertas koreksi, storyboard, dan layar tancap.
+Tiap habis nonton, Gelang lapor di sini. Orang lain bisa menitip film. Satu film tamat, satu manik di gelangnya.
+
 HTML, CSS, dan JavaScript biasa. Tanpa library, tanpa build. Klik dua kali `index.html` untuk membuka.
 
 ## Mengubah isi
 
 Semua isi ada di `data.js`.
 
-- `nama`: nama panggilan, muncul di pojok kiri atas.
-- `status`: `sudah` (dicat penuh), `sedang` (dicat separuh), `antre` (masih sketsa).
-- `muka`: `senyum`, `ketawa`, `mewek`, `bengong`, `mikir`, `merinding`.
-- `baru`: id film yang tampil besar di "Baru tamat".
+- `laporan`: yang sudah ditonton, paling baru di atas. Tiap laporan jadi komik 4 panel. `tempat` menentukan ceritanya (`bioskop` atau `kamar`), `muka` mengisi panel ketiga, `kata` mengisi balon di panel terakhir.
+- `titipan`: yang dititipkan orang dan belum ditonton. Masih sketsa dan maniknya masih garis pensil.
+- `film`: keterangan filmnya. Gambarnya dua di `img/cut/`: `nama.jpg` (880x495) dan `nama-sketsa.jpg`.
 
-Di halaman, lingkaran di bawah nomor bisa diklik untuk mencentang. Centangnya tersimpan di browser itu saja (localStorage), hanya yang beda dari `data.js`. Supaya terlihat semua orang, ubah `status` di `data.js`.
+Habis nonton satu titipan, pindahkan dari `titipan` ke `laporan`.
 
-Gambar tiap film ada dua di `img/cut/`: `nama.jpg` (880x495) dan `nama-sketsa.jpg`.
+## Yang tersimpan di browser
 
-Kalau css atau js diubah, naikkan angka `?v=` di `index.html`.
+Centang, laporan yang dibuat dari halaman, dan titipan dari form tersimpan di localStorage (`gelang-habis-nonton`), jadi hanya terlihat di browser itu. Form titip membuka WhatsApp dengan pesan jadi. Di pesannya ada tautan `#titip=...`, dan siapa pun yang membukanya langsung mendapat titipan itu di daftarnya. Supaya terlihat semua orang, tulis di `data.js`.
+
+Kalau css, js, atau data diubah, naikkan angka `?v=` di `index.html`.
 
 ## Isi folder
 
-- `js/tinta.js` mesin gambar (kuas bertekanan, garis goyang, mode cel dan genga)
+- `js/tinta.js` mesin gambar (kuas bertekanan, garis goyang, mode cel dan pensil)
 - `js/tokoh.js`, `js/raut.js`, `js/belakang.js` tokoh: badan, kepala dan enam raut, tampak belakang
-- `js/huruf.js` huruf judul
-- `js/latar.js` latar lukis dan latar pensil
-- `js/pembuka.js`, `js/papan.js`, `js/penutup.js` tiap bagian halaman
+- `js/huruf.js` huruf judul, `js/latar.js` latar lukis dan latar pensil
+- `js/isi.js` gabungan data.js dan catatan di browser
+- `js/manik.js` manik dan benang, `js/strip.js` komik 4 panel, `js/kartu.js` kartu story 1080x1920
+- `js/pembuka.js`, `js/lapor.js`, `js/papan.js`, `js/titip.js`, `js/penutup.js` tiap bagian halaman
 
 Gambar adegan milik pembuat filmnya masing-masing (AniList dan trailer resmi di YouTube). Font Zen Kaku Gothic New dan Klee One (OFL).

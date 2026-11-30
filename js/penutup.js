@@ -1,7 +1,7 @@
 /* Penutup: kamera pindah ke belakang dia. Layar tancap, dan dia menoleh. */
 (function () {
   'use strict';
-  const D = window.DATA, sek = document.getElementById('layar'), TENANG = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sek = document.getElementById('layar'), TENANG = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = (t, k, isi) => { const e = document.createElement(t); if (k) e.className = k; if (isi != null) e.textContent = isi; return e; };
   const buat = (w, h) => { const k = el('canvas'); k.width = Math.max(1, Math.ceil(w)); k.height = Math.max(1, Math.ceil(h)); return k; };
   const jepit = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -21,7 +21,7 @@
   const rumput = Latar.Rumput({ x0: -1700, x1: 2600, y: 1392, dalam: 190, tinggi: 170, n: innerWidth < 760 ? 560 : 1150, benih: 23, warna: ['#10180f', '#162114', '#1d2b19', '#0c120c'] });
   // keadaan
   let fase = 'kredit', mulaiFase = 0, film = null, gbr = {}, noleh = 0, nolehTuju = 0, kedip = 0, terang = 1, t0 = 0, terakhir = null;
-  const muat = f => { if (gbr[f.id]) return gbr[f.id]; const i = new Image(); i.src = 'img/cut/' + f.gambar + '.jpg'; return gbr[f.id] = i; };
+  const muat = f => { if (!f.gambar) return Strip.kosong(f, false); if (gbr[f.id]) return gbr[f.id]; const i = new Image(); i.src = 'img/cut/' + f.gambar + '.jpg'; return gbr[f.id] = i; };
 
   function ukur() {
     W = sek.clientWidth; sempit = W < 760; H = cv.parentElement.clientHeight; d = Math.min(sempit ? 2 : 1.4, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d;
@@ -57,12 +57,14 @@
 
   // ---------- isi layar ----------
   function kreditTeks() {
-    const s = []; s.push(['b', 'SATU FILM LAGI'], ['', '']);
-    const sudah = D.film.filter(f => f.status === 'sudah'); s.push(['k', 'sudah ditonton']); sudah.forEach(f => s.push(['', f.judul])); s.push(['', '']);
-    s.push(['k', 'masih antre']); D.film.filter(f => f.status !== 'sudah').forEach(f => s.push(['', f.judul])); s.push(['', ''], ['k', 'terima kasih'], ['', 'sudah nunggu sampai kredit habis'], ['', ''], ['', ''], ['b', 'satu lagi?']);
+    const s = [['b', DATA.judul.join(' ')], ['', '']], T = Isi.titipan, sudah = Isi.manik().filter(m => m.penuh).reverse(), belum = T.filter(f => !Isi.sudah(f.id));
+    s.push(['k', 'sudah ditonton']); sudah.forEach(m => s.push(['', m.f.judul])); s.push(['', '']);
+    if (belum.length) { s.push(['k', 'titipan yang menunggu']); belum.forEach(f => s.push(['', f.judul])); s.push(['', '']); }
+    const orang = [...new Set(T.map(f => f.dari).filter(Boolean))]; if (orang.length) { s.push(['k', 'yang menitip']); orang.forEach(o => s.push(['', o])); s.push(['', '']); }
+    s.push(['k', 'terima kasih'], ['', 'sudah nunggu sampai kredit habis'], ['', ''], ['', ''], ['b', 'satu lagi?']);
     return s;
   }
-  let KR = kreditTeks(); document.addEventListener('film-berubah', () => { KR = kreditTeks(); });
+  let KR = kreditTeks(); document.addEventListener('isi-berubah', () => { KR = kreditTeks(); });
   function isiLayar(t, g) {
     const k = layarK.getContext('2d'), w = 880, hh = 495, u = t - mulaiFase; k.setTransform(1, 0, 0, 1, 0, 0);
     if (fase === 'kredit') {
@@ -77,8 +79,8 @@
       k.fillStyle = '#26231f'; k.font = '900 230px Zen'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(Math.max(1, n), 0, 8); k.restore(); k.textBaseline = 'alphabetic';
       terang = 1.05 - (f < .12 ? .3 : 0); if (u > 1.86) { fase = 'film'; mulaiFase = t; nolehTuju = 2; sebut(); }
     } else {
-      const im = muat(film); k.fillStyle = '#111'; k.fillRect(0, 0, w, hh); if (im.complete && im.naturalWidth) { const z = 1.03 + Math.min(.05, u * .004); k.drawImage(im, w / 2 - w * z / 2 + (g - 1) * .6, hh / 2 - hh * z / 2, w * z, hh * z); }
-      k.fillStyle = 'rgba(0,0,0,.62)'; k.fillRect(0, hh - 92, w, 92); k.fillStyle = '#fff'; k.textAlign = 'left'; k.font = '900 38px Zen'; k.fillText(film.judul, 30, hh - 40, w - 190); k.textAlign = 'right'; k.font = '500 26px Zen'; k.fillText(Papan.lama(film), w - 30, hh - 41);
+      const im = muat(film); k.fillStyle = '#111'; k.fillRect(0, 0, w, hh); if (im.getContext || im.complete && im.naturalWidth) { const z = 1.03 + Math.min(.05, u * .004); k.drawImage(im, w / 2 - w * z / 2 + (g - 1) * .6, hh / 2 - hh * z / 2, w * z, hh * z); }
+      k.fillStyle = 'rgba(0,0,0,.62)'; k.fillRect(0, hh - 92, w, 92); k.fillStyle = '#fff'; k.textAlign = 'left'; k.font = '900 38px Zen'; k.fillText(film.judul, 30, hh - 40, w - 190); k.textAlign = 'right'; k.font = '500 26px Zen'; k.fillText(Isi.lama(film), w - 30, hh - 41);
       terang += (.95 - terang) * .3;
     }
     // debu film
@@ -117,9 +119,9 @@
     c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(tokoh, 0, 0); keDunia(c); rumput(c, t, .7);
     if (TENANG && fase !== 'hitung') tampak = false;
   }
-  function sebut() { hasil.textContent = ''; const a = el('a', '', 'Lihat di daftar'); a.href = '#f-' + film.id; a.onclick = () => Papan.pilih(null); hasil.append(el('b', '', film.judul), el('span', '', ' ' + film.sutradara + ', ' + film.tahun + '. ' + (film.episode ? film.episode + ' episode, total ' : '') + Papan.jamMenit(Papan.totalMenit(film)) + '. '), a); btn.textContent = 'Jangan yang itu'; }
+  function sebut() { hasil.textContent = ''; const a = el('a', '', 'Lihat di daftar'); a.href = '#f-' + film.id; const m = Isi.totalMenit(film), ket = [[film.sutradara, film.tahun].filter(Boolean).join(', '), m ? (film.episode ? film.episode + ' episode, total ' : '') + Isi.jamMenit(m) : '', film.dari ? 'Titipan ' + film.dari : ''].filter(Boolean).join('. '); hasil.append(el('b', '', film.judul), el('span', '', ' ' + ket + '. '), a); btn.textContent = 'Jangan yang itu'; }
   btn.addEventListener('click', () => {
-    const a = D.film.filter(f => f.status !== 'sudah' && f !== terakhir); const pilihan = a.length ? a : D.film; film = terakhir = pilihan[Math.floor(Math.random() * pilihan.length)]; muat(film); hasil.textContent = '';
+    const a = Isi.titipan.filter(f => !Isi.sudah(f.id) && f !== terakhir), pilihan = a.length ? a : Object.values(Isi.film); film = terakhir = pilihan[Math.floor(Math.random() * pilihan.length)]; muat(film); hasil.textContent = '';
     nolehTuju = 0; fase = 'hitung'; mulaiFase = performance.now() / 1000; if (TENANG) { fase = 'film'; noleh = nolehTuju = 2; sebut(); } if (!tampak) { tampak = true; requestAnimationFrame(gambar); }
   });
   // sorot dia: menoleh sebentar
@@ -128,6 +130,6 @@
 
   let antre, lebar; addEventListener('resize', () => { if (innerWidth === lebar) return; clearTimeout(antre); antre = setTimeout(() => { lebar = innerWidth; ukur(); siapkan(); }, 200); });
   // dilukis hanya kalau sudah dekat
-  new IntersectionObserver((e, ob) => { if (!e[0].isIntersecting) return; ob.disconnect(); lebar = innerWidth; ukur(); siapkan(); siap = true;
-    new IntersectionObserver(x => { const b = x[0].isIntersecting; if (b && !tampak) { tampak = true; requestAnimationFrame(gambar); } tampak = b; }).observe(cv); }, { rootMargin: '700px' }).observe(sek);
+  new IntersectionObserver((e, ob) => { if (!e.some(x => x.isIntersecting)) return; ob.disconnect(); lebar = innerWidth; ukur(); siapkan(); siap = true;
+    new IntersectionObserver(x => { const b = x[x.length - 1].isIntersecting; if (b && !tampak) { tampak = true; requestAnimationFrame(gambar); } tampak = b; }).observe(cv); }, { rootMargin: '700px' }).observe(sek);
 })();
