@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satu Film Lagi</title>
+<meta name="description" content="Daftar tontonan. Yang sudah ditonton berwarna, yang belum masih sketsa.">
+<link rel="stylesheet" href="gaya.css?v=3">
+<link rel="stylesheet" href="bagian.css?v=3">
+<link rel="preload" href="font/klee600.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header class="lembar lembar-pembuka" id="atas">
+  <div class="kepala-lembar">
+    <dl class="isian">
+      <div class="lebar"><dt>judul</dt><dd>Satu Film Lagi</dd></div>
+      <div><dt>cut</dt><dd>001</dd></div>
+      <div class="buang"><dt>pemeran</dt><dd id="nama-isian"></dd></div>
+    </dl>
+    <div class="pasak" aria-hidden="true"><i></i><b></b><i></i></div>
+    <nav aria-label="Bagian"><a href="#baru">Baru tamat</a><a href="#papan">Daftar tonton</a><a href="#layar">Pilihkan satu</a></nav>
+  </div>
+  <div class="kanvas-pembuka">
+    <h1 class="tak-tampak">Satu Film Lagi</h1>
+    <canvas id="pembuka" role="img" aria-label="Gambar ala film anime: seorang pemuda berjaket biru duduk di pagar kayu memegang botol air, tersenyum, di depan danau berkabut dan rumput yang tertiup angin."></canvas>
+  </div>
+  <p class="kaki-lembar"><span id="kalimat"></span><span class="petunjuk">Sorot atau ketuk gambarnya, masih ada coretan di bawah cat.</span></p>
+</header>
+
+<main>
+<section class="lembar lembar-baru" id="baru" aria-labelledby="j-baru"></section>
+<section class="lembar lembar-papan" id="papan" aria-labelledby="j-papan"></section>
+<section class="lembar lembar-layar" id="layar" aria-labelledby="j-layar"></section>
+</main>
+
+<script src="data.js?v=3"></script>
+<script src="js/tinta.js?v=3"></script>
+<script src="js/tokoh.js?v=3"></script>
+<script src="js/raut.js?v=3"></script>
+<script src="js/huruf.js?v=3"></script>
+<script src="js/latar.js?v=3"></script>
+<script src="js/belakang.js?v=3"></script>
+<script src="js/pembuka.js?v=3"></script>
+<script src="js/papan.js?v=3"></script>
+<script src="js/penutup.js?v=3"></script>
+</body>
+</html>
