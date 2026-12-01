@@ -81,14 +81,14 @@
       let tx = -3, ty = 0; if (sasaran && sasaran.isConnected) { const a = sasaran.getBoundingClientRect(), b = cvm.getBoundingClientRect(); ty = Math.max(-2.4, Math.min(2.4, ((a.top + a.height / 2) - (b.top + b.height * .42)) / 130)); tx = -3.4; }
       lx += (tx - lx) * .4; ly += (ty - ly) * .4;
       const sk = ganti > 0 ? ganti-- : 0; // dua gambar perantara: pensil dulu, lalu warna
-      kc.setTransform(1, 0, 0, 1, 0, 0); kc.globalCompositeOperation = 'source-over'; kc.clearRect(0, 0, k.width, k.height); kc.setTransform(S * d, 0, 0, S * d, -165 * S * d, -318 * S * d);
-      const o = { mode: sk ? 'genga' : 'warna', g, amp: sk ? 2.4 : 1, tebal: .95, kertas: '#fbfaf6', lx, ly, kedip: t < kedip && !sk && !TENANG };
+      kc.setTransform(1, 0, 0, 1, 0, 0); kc.globalCompositeOperation = 'source-over'; kc.clearRect(0, 0, k.width, k.height); kc.setTransform(S * d, 0, 0, S * d, -165 * S * d, -304 * S * d);
+      const o = { mode: sk ? 'genga' : 'warna', g, amp: sk ? 2.4 : 1, tebal: .76, kertas: '#fbfaf6', lx, ly, kedip: t < kedip && !sk && !TENANG };
       Tokoh.badan.forEach(b => Tinta.bagian(kc, b, o));
       const gerak = r === 'merinding' ? [(g - 1) * 1.6, 0] : r === 'ketawa' ? [0, Math.abs(Math.sin(t * 9)) * -4] : r === 'mewek' ? [0, Math.max(0, Math.sin(t * 6)) * 2.4] : [0, Math.sin(t * 1.5) * 1.6];
       kc.save(); kc.translate(446 + gerak[0], 632 + gerak[1]); kc.rotate(Math.sin(t * .8) * .012); kc.translate(-446, -632); Tokoh.kepala(kc, r, { ...o, angin: Math.sin(t) * .3 }); kc.restore();
       if (!sk) { // cahaya film jatuh dari kiri: tepi bayangan tegas seperti cel
         const kuat = .8 + .2 * Tinta.derau(t * 5, 1, 3); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalCompositeOperation = 'source-over'; c2.clearRect(0, 0, k2.width, k2.height); c2.drawImage(k, 0, 0);
-        kc.save(); kc.setTransform(S * d, 0, 0, S * d, -165 * S * d, -318 * S * d); kc.fillStyle = f.cahaya;
+        kc.save(); kc.setTransform(S * d, 0, 0, S * d, -165 * S * d, -304 * S * d); kc.fillStyle = f.cahaya;
         kc.globalCompositeOperation = 'multiply'; kc.globalAlpha = .55; kc.fillRect(100, 300, 700, 900);
         kc.globalCompositeOperation = 'screen'; kc.globalAlpha = .26 * kuat; kc.fillRect(100, 300, 700, 900);
         const B = Tinta.lentur([478,330, 466,390, 474,440, 462,486, 470,520, 476,556, 466,574, 472,600, 452,642, 440,690, 420,730, 396,800, 372,900, 350,1010, 340,1100], false), w2 = B.map(q => [q[0] + Tinta.derau(q[1] * .02, g, 3) * 3, q[1]]);

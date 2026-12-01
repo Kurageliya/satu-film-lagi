@@ -47,7 +47,7 @@
     };
     return P;
   }
-  const opsi = (P, o) => ({ mode: P.mode, g: P.g, amp: P.G ? 2 : 1, tebal: .95, kertas: KERTAS, ...o });
+  const opsi = (P, o) => ({ mode: P.mode, g: P.g, amp: P.G ? 2 : 1, tebal: .76, kertas: KERTAS, ...o });
   // sosok dari depan / dari belakang; x,y = tengah kepala
   function sosok(P, nama, x, y, s, o) {
     const c = P.c, q = opsi(P, o); c.save(); c.translate(x, y); c.scale(s, s); c.translate(-446, -512); Tokoh.badan.forEach(b => Tinta.bagian(c, b, q));
@@ -55,7 +55,7 @@
   }
   function punggung(P, x, y, s, o) {
     const c = P.c, q = opsi(P, o); c.save(); c.translate(x, y); c.scale(s, s); c.translate(-415, -490); Belakang.badan.forEach(b => Tinta.bagian(c, b, q)); Tinta.bagian(c, Belakang.leher, q);
-    c.save(); c.translate(415, 606); c.rotate(o && o.miring || 0); c.scale(1.09, 1.09); c.translate(-415, -606); Belakang.kepala(c, o && o.noleh || 0, q); c.restore(); Tinta.bagian(c, Belakang.kerah, q); c.restore();
+    c.save(); c.translate(415, 606); c.rotate(o && o.miring || 0); c.translate(-415, -606); Belakang.kepala(c, o && o.noleh || 0, q); c.restore(); Belakang.kerah(c, o && o.noleh || 0, q); c.restore();
   }
   let tmp = null;
   function lapis(c, gambar) { if (!tmp || tmp.width !== c.canvas.width || tmp.height !== c.canvas.height) tmp = buat(c.canvas.width, c.canvas.height); const k = tmp.getContext('2d'); k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = 'source-over'; k.globalAlpha = 1; k.clearRect(0, 0, tmp.width, tmp.height); k.setTransform(c.getTransform()); gambar(k); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(tmp, 0, 0); c.restore(); }
@@ -94,9 +94,9 @@
     depan(P, l, t) {
       const c = P.c, R = Rng(12); c.fillStyle = P.G ? '#8a8a90' : '#cfd2cf'; c.globalAlpha = P.G ? .5 : .62;
       for (let i = 0; i < 18; i++) { const y = (((i * 30 - t * 24) % 540) + 540) % 540 - 40, a = 46 + R() * 60, b = 50 + R() * 70; c.fillRect(150 - a, y, a, 7); c.fillRect(492, y, b, 7); } c.globalAlpha = 1;
-      const gambar = k => { const Q = Pena(k, P.mode, P.g), gr = gerak(l.muka, t, P.g); sosok(Q, l.muka, 322, 262, 1.16, { gerak: gr, lx: 0, ly: -.6, tebal: .9, kedip: l.muka !== 'mewek' && kedip(t + 1), miring: Math.sin(t * .8) * .012 });
+      const gambar = k => { const Q = Pena(k, P.mode, P.g), gr = gerak(l.muka, t, P.g); sosok(Q, l.muka, 322, 262, 1.16, { gerak: gr, lx: 0, ly: -.6, tebal: .74, kedip: l.muka !== 'mewek' && kedip(t + 1), miring: Math.sin(t * .8) * .012 });
         if (P.G) return; k.save(); k.globalCompositeOperation = 'source-atop'; const kuat = .82 + .18 * derau(t * 5, 1, 3);
-        k.fillStyle = l.f.cahaya; k.globalAlpha = .24 * kuat; k.fillRect(0, 0, PW, PH);
+        k.fillStyle = l.f.cahaya; k.globalAlpha = .15 * kuat; k.fillRect(0, 0, PW, PH);
         const B = goyang(lentur([372, -10, 366, 70, 374, 120, 356, 170, 350, 210, 362, 236, 346, 262, 356, 290, 330, 340, 300, 380, 268, 460], false), P.g, 3); k.globalAlpha = .62; k.fillStyle = '#161b28'; k.beginPath(); k.moveTo(PW + 20, -20); B.forEach(q => k.lineTo(q[0], q[1])); k.lineTo(PW + 20, 480); k.fill(); k.restore(); };
       lapis(c, gambar); narasi(P, 'Kredit jalan.');
     },

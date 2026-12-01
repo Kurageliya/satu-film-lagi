@@ -59,16 +59,19 @@
   // gelang di pergelangan kanan: manik putih, diselingi manik film yang sudah tamat
   const bundar = (x, y, r) => { const p = []; for (let i = 0; i < 9; i++) p.push(x + Math.cos(i / 9 * 6.2832) * r, y + Math.sin(i / 9 * 6.2832) * r); return p; };
   function gelang(k, o) {
-    const film = Isi.manik().filter(m => m.penuh).map(m => m.f.manik[0]), L = Tinta.lentur([466, 1240, 486, 1252, 508, 1266, 528, 1282, 542, 1297], false), n = 7;
+    const film = Isi.manik().filter(m => m.penuh).map(m => m.f.manik[0]), L = Tinta.lentur([472, 1241, 492, 1255, 512, 1270, 530, 1284, 541, 1295], false), n = 7;
     for (let i = 0; i < n; i++) { const q = L[Math.round(i / (n - 1) * (L.length - 1))], p = bundar(q[0], q[1], 9.4), w = i % 2 ? film[(i - 1) / 2] || '#f6f0e2' : '#f6f0e2'; Tinta.bagian(k, { isi: [w, p], bayang: [['#00000030', bundar(q[0] + 3.4, q[1] + 3.6, 8)]], garis: [[2.4, [...p, p[0], p[1]], 'rata', '#2a1a14']] }, o); }
   }
   function gambarTokoh(k, mode, t, g, datar) {
     k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, k.canvas.width, k.canvas.height); keDunia(k);
-    const napas = Math.sin(t * 1.5) * 1.5, o = { mode, g, amp: mode === 'genga' ? 2.2 : .9, kertas: KERTAS, datar, tebal: sempit ? 1 : .86 };
+    const napas = Math.sin(t * 1.5) * 1.5, o = { mode, g, amp: mode === 'genga' ? 2.2 : .9, kertas: KERTAS, datar, tebal: sempit ? .84 : .72 };
     k.save(); k.translate(0, napas * .55); Tokoh.badan.forEach(b => Tinta.bagian(k, b, o)); k.restore();
     Tokoh.tangan.forEach(b => Tinta.bagian(k, b, o)); gelang(k, o);
     k.save(); k.translate(Tokoh.poros[0], Tokoh.poros[1] + napas); k.rotate(Math.sin(t * .8) * .011); k.translate(-Tokoh.poros[0], -Tokoh.poros[1]);
     Tokoh.kepala(k, 'senyum', { ...o, kedip: t < kedipSampai, angin: Tinta.derau(t * .9, 1, 4) * 1.3 + .7, lx, ly }); k.restore();
+    if (mode === 'warna' && !datar) { // cahaya langit dari kiri atas, teduh dari kanan bawah
+      k.globalCompositeOperation = 'source-atop'; const a = k.createLinearGradient(150, 420, 700, 1300); a.addColorStop(0, 'rgba(255,244,222,.09)'); a.addColorStop(.45, 'rgba(255,246,226,0)'); a.addColorStop(.6, 'rgba(38,54,96,0)'); a.addColorStop(1, 'rgba(38,54,96,.2)'); k.fillStyle = a; k.fillRect(0, 250, 900, 1500); k.globalCompositeOperation = 'source-over';
+    }
   }
   function warnaPenuh(k, t) {
     k.save(); k.setTransform(D, 0, 0, D, 0, 0); k.beginPath(); k.rect(F.x, F.y, F.w, F.h); k.clip();

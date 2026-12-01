@@ -16,8 +16,8 @@
     return b;
   }
   function muka(cv, nama, o) {
-    o = o || {}; const c = cv.getContext('2d'), w = cv.width, s = w / 300; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, cv.height); c.setTransform(s, 0, 0, s, -312 * s, -330 * s);
-    const op = { mode: o.mode || 'warna', g: o.g || 0, amp: o.amp == null ? 1 : o.amp, tebal: o.tebal || 1.1 };
+    o = o || {}; const c = cv.getContext('2d'), w = cv.width, s = w / 316; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, cv.height); c.setTransform(s, 0, 0, s, -306 * s, -326 * s);
+    const op = { mode: o.mode || 'warna', g: o.g || 0, amp: o.amp == null ? 1 : o.amp, tebal: o.tebal || .95 };
     Tokoh.badan.forEach(b => Tinta.bagian(c, b, op)); Tokoh.kepala(c, nama, op);
   }
   function pasak() { const p = el('div', 'pasak'); p.setAttribute('aria-hidden', 'true'); p.innerHTML = '<i></i><b></b><i></i>'; return p; }

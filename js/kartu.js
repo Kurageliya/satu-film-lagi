@@ -15,9 +15,9 @@
     // gelang tegak di kiri
     const isi = [...DATA.nama.toUpperCase()].map((h, i) => ({ huruf: h, no: i })).concat(Isi.manik().filter(m => m.penuh)), n = isi.length, r = Math.min(64, (kt.h - 150) / n / 2.3), x0 = 64 + (kt.x - 64 - 30) / 2;
     const xy = i => [x0 + Math.sin(i * .62) * 16, kt.y + 74 + r + i * r * 2.3];
-    c.lineCap = 'round'; const jalan = () => { c.beginPath(); c.moveTo(x0 - 8, kt.y - 6); for (let i = 0; i < n; i++) c.lineTo(...xy(i)); const z2 = xy(n - 1); c.quadraticCurveTo(z2[0] + 26, z2[1] + 150, z2[0] - 10, Math.min(H - 70, z2[1] + 330)); }; c.strokeStyle = '#7e1c10'; c.lineWidth = 11; jalan(); c.stroke(); c.strokeStyle = '#cf3a24'; c.lineWidth = 8; jalan(); c.stroke(); c.strokeStyle = '#f08a70'; c.lineWidth = 3; c.setLineDash([9, 12]); jalan(); c.stroke(); c.setLineDash([]);
+    c.lineCap = 'round'; const jalan = () => { c.beginPath(); c.moveTo(x0 - 8, kt.y - 6); for (let i = 0; i < n; i++) c.lineTo(...xy(i)); const z2 = xy(n - 1); c.quadraticCurveTo(z2[0] + 26, z2[1] + 150, z2[0] - 10, Math.min(kt.y + kt.h - 70, z2[1] + 330)); }; c.strokeStyle = '#7e1c10'; c.lineWidth = 11; jalan(); c.stroke(); c.strokeStyle = '#cf3a24'; c.lineWidth = 8; jalan(); c.stroke(); c.strokeStyle = '#f08a70'; c.lineWidth = 3; c.setLineDash([9, 12]); jalan(); c.stroke(); c.setLineDash([]);
     isi.forEach((m, i) => { const q = xy(i); c.save(); c.translate(q[0], q[1]); if (m.huruf) Manik.gambarHuruf(c, m.huruf, r, 0, m.no); else Manik.gambarManik(c, m.f.manik[0], m.f.manik[1], r, true, 0, Isi.acakDari(m.f.id) % 97); c.restore(); });
-    if (/^https?:/.test(location.protocol)) { c.fillStyle = '#5e5326'; c.font = '600 32px Klee'; c.textAlign = 'right'; c.fillText(location.host + location.pathname.replace(/\/(index\.html)?$/, ''), W - 64, Math.min(H - 34, kt.y + kt.h + 52)); }
+    if (/^https?:/.test(location.protocol)) { c.fillStyle = '#5e5326'; c.font = '600 27px Klee'; c.textAlign = 'left'; c.fillText(location.host + location.pathname.replace(/\/(index\.html)?$/, ''), 64, kt.y + kt.h - 8); }
     return k;
   }
   const keBlob = k => new Promise((ok, ga) => { try { k.toBlob(b => b ? ok(b) : ga(new Error('kosong')), 'image/png'); } catch (e) { ga(e); } });

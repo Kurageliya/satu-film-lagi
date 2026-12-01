@@ -23,7 +23,8 @@ Kalau css, js, atau data diubah, naikkan angka `?v=` di `index.html`.
 ## Isi folder
 
 - `js/tinta.js` mesin gambar (kuas bertekanan, garis goyang, mode cel dan pensil)
-- `js/tokoh.js`, `js/raut.js`, `js/belakang.js` tokoh: badan, kepala dan enam raut, tampak belakang
+- `js/gambar.js` dan `js/gambar-belakang.js` jiplakan tokoh dari gambar acuan, `js/rupa.js` pelukisnya
+- `js/tokoh.js`, `js/raut.js`, `js/belakang.js` badan, kepala dan bola mata yang bergerak, tampak belakang
 - `js/huruf.js` huruf judul, `js/latar.js` latar lukis dan latar pensil
 - `js/isi.js` gabungan data.js dan catatan di browser
 - `js/manik.js` manik dan benang, `js/strip.js` komik 4 panel, `js/kartu.js` kartu story 1080x1920
