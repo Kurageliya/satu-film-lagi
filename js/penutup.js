@@ -122,7 +122,7 @@
   function sebut() { hasil.textContent = ''; const a = el('a', '', 'Lihat di daftar'); a.href = '#f-' + film.id; const m = Isi.totalMenit(film), ket = [[film.sutradara, film.tahun].filter(Boolean).join(', '), m ? (film.episode ? film.episode + ' episode, total ' : '') + Isi.jamMenit(m) : '', film.dari ? 'Titipan ' + film.dari : ''].filter(Boolean).join('. '); hasil.append(el('b', '', film.judul), el('span', '', ' ' + ket + '. '), a); btn.textContent = 'Jangan yang itu'; }
   btn.addEventListener('click', () => {
     const a = Isi.titipan.filter(f => !Isi.sudah(f.id) && f !== terakhir), pilihan = a.length ? a : Object.values(Isi.film); film = terakhir = pilihan[Math.floor(Math.random() * pilihan.length)]; muat(film); hasil.textContent = '';
-    nolehTuju = 0; fase = 'hitung'; mulaiFase = performance.now() / 1000; if (TENANG) { fase = 'film'; noleh = nolehTuju = 2; sebut(); } if (!tampak) { tampak = true; requestAnimationFrame(gambar); }
+    nolehTuju = 0; fase = 'hitung'; mulaiFase = performance.now() / 1000; if (TENANG) { fase = 'film'; noleh = nolehTuju = 2; sebut(); } if (siap && !tampak) { tampak = true; requestAnimationFrame(gambar); }
   });
   // sorot dia: menoleh sebentar
   cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = OX + (e.clientX - r.left) / S, y = OY + (e.clientY - r.top) / S, kena = x > 120 && x < 720 && y > 340 && y < 1340; if (fase !== 'hitung') nolehTuju = kena || fase === 'film' ? 2 : 0; });
