@@ -10,7 +10,7 @@
   const tata = el('div', 'tata'), lembar = el('div', 'ekonte'), ol = el('ol'); lembar.append(ol);
   const kakiL = el('p', 'kaki-ekonte'); lembar.append(kakiL);
   const sisi = el('aside', 'sisi'); sisi.setAttribute('aria-hidden', 'true'); const kp = el('div', 'genga'), cvm = el('canvas'), capt = el('p', 'kata'); kp.append(Bingkai.pasak(), cvm, capt); sisi.append(kp);
-  tata.append(lembar, sisi); sek.append(atas, tata); h.pasang();
+  tata.append(lembar); sek.append(atas, tata); h.pasang();
 
   let panel = null; const baris = {}, d = Math.min(2, devicePixelRatio || 1);
   const simpan = {}; function mukaKecil(r, u) { const k = r + u; if (!simpan[k]) { const c = el('canvas'); c.width = c.height = u; Bingkai.muka(c, r, {}); simpan[k] = c.toDataURL(); } return simpan[k]; }
@@ -69,7 +69,7 @@
   susun();
 
   // ---------- panel: dia ikut nonton ----------
-  if (matchMedia('(min-width:1080px)').matches && titipan.length) panel = (function () {
+  if (false) panel = (function () { // panel samping dimatikan di tampilan kartu
     const LW = 340, LH = 420; cvm.width = LW * d; cvm.height = LH * d; cvm.style.width = LW + 'px'; cvm.style.height = LH + 'px';
     const c = cvm.getContext('2d'), k = el('canvas'); k.width = cvm.width; k.height = cvm.height; const kc = k.getContext('2d'), k2 = el('canvas'); k2.width = k.width; k2.height = k.height; const c2 = k2.getContext('2d');
     let f = titipan[0], r = f.muka, sasaran = null, tampak = false, tik = -1, kedip = 0, lagi = 3, lx = -3, ly = 0, ganti = 0;

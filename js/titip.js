@@ -11,7 +11,7 @@
   const ok = el('button', 'tombol', 'Titip lewat WhatsApp'); ok.type = 'submit'; const salah = el('p', 'salah'); salah.setAttribute('role', 'alert'); const hasil = el('p', 'hasil-titip'); hasil.setAttribute('aria-live', 'polite');
   fm.append(p1, p2, p3, salah, ok, hasil);
   const gantung = el('canvas', 'gantung'); gantung.setAttribute('aria-hidden', 'true');
-  const dalam = el('div', 'dalam-titip'); dalam.append(kiri, fm, gantung); sek.append(dalam); h.pasang();
+  const dalam = el('div', 'dalam-titip'); dalam.append(kiri, fm, gantung); sek.append(el('span', 'pil', 'Satu film lagi?'), dalam); h.pasang();
 
   let contoh = { id: 'kosong', manik: ['#8a8a8e', 'titik'] }, terakhir = '';
   const tali = Manik.Tali(gantung, { isi: () => [{ f: contoh, penuh: false, kunci: 'contoh' }], r: W => W < 150 ? 25 : 40, ujung: W => [[W / 2, -4], null], ekor: H => H * .52, tebal: 4.4, angin: 2.2, tegak: true, ikat: false });

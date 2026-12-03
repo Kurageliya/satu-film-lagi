@@ -147,9 +147,8 @@
           for (let i = 0; i < 70; i++) { const a = i / 70 * 6.2832 + R() * .06, r0 = 250 + R() * 90, cx = 420, cy = 220; goresan(c, [[cx + Math.cos(a) * 620, cy + Math.sin(a) * 560], [cx + Math.cos(a) * (620 + r0) / 2, cy + Math.sin(a) * (560 + r0) / 2], [cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * .9]], 4 + R() * 7, 'keluar'); } void l;
         },
         depan(P, l, t) {
-          const nama = l.muka === 'ketawa' ? 'ketawa' : 'senyum'; sosok(P, nama, 452, 214, .74, { lx: -3.8, ly: 1.8, kedip: kedip(t + .7), gerak: [0, Math.sin(t * 2.4) * 2] });
-          const d = Math.sin(t * 7) * 1.4; P.c.save(); P.c.translate(0, d); tanganHp(P); P.c.restore();
-          balon(P, l.kata || 'Barusan nonton ' + polos(l.f) + '!', 176, 122, 330, [206, 262]); narasi(P, 'Habis itu.', 448, 380);
+          P.c.save(); P.c.translate(0, 40 + Math.sin(t * 2.4) * 1.5); pamerHp(P, l); P.c.restore();
+          balon(P, l.kata || 'Barusan nonton ' + polos(l.f) + '!', 196, 91, 372, [398, 206]); narasi(P, 'Habis itu.', 448, 380);
         },
       },
     ],
@@ -187,17 +186,18 @@
     const x = j < 12 ? 586 : 334, y = j < 12 ? 70 : 146, r = 44; P.bundar(x, y, r, '#f6efdd', 4); P.bundar(x, y, r - 8, '#fffaf0', 1.6); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.2832; P.grs([x + Math.cos(a) * 30, y + Math.sin(a) * 30, x + Math.cos(a) * 33.5, y + Math.sin(a) * 33.5], i % 3 ? 1.6 : 3, 'rata'); }
     const tunjuk = (a, p, w, c) => P.grs([x - Math.sin(a) * 5, y + Math.cos(a) * 5, x + Math.sin(a) * p * .5, y - Math.cos(a) * p * .5, x + Math.sin(a) * p, y - Math.cos(a) * p], w, 'rata', c); tunjuk((j % 12 + m / 60) / 12 * 6.2832, 19, 5); tunjuk(m / 60 * 6.2832, 28, 3.6); tunjuk(Math.floor(t) % 60 / 60 * 6.2832, 29, 1.6, '#c8341f');
   }
-  // tangan pegang HP, dilihat dari belakang HP-nya
-  function tanganHp(P) {
-    const K = Tokoh.K;
-    P.isi([318, 470, 318, 470, 286, 418, 268, 384, 292, 360, 322, 350, 372, 392, 430, 440, 452, 470, 452, 470], K.jaket).tutup([318, 470, 286, 418, 268, 384, 284, 378, 316, 420, 360, 470], K.jaketB, 1).grs([318, 470, 286, 418, 268, 384, 292, 360, 322, 350, 372, 392, 430, 440], 3.6, 'rata');
-    P.isi([276, 388, 250, 366, 238, 336, 244, 312, 262, 300, 296, 306, 316, 330, 320, 352, 300, 372], K.kulit).grs([276, 388, 250, 366, 238, 336, 244, 312, 262, 300, 296, 306, 316, 330, 320, 352, 300, 372], 3, 'rata', '#45251a');
-    P.isi([206, 258, 214, 248, 286, 234, 298, 240, 328, 382, 320, 394, 248, 408, 236, 400], '#23262c').tutup([206, 258, 214, 248, 232, 245, 262, 405, 248, 408, 236, 400], '#3a3f48', 1).grs([206, 258, 214, 248, 286, 234, 298, 240, 328, 382, 320, 394, 248, 408, 236, 400, 206, 258], 3.4, 'rata');
-    P.isi([222, 262, 226, 256, 250, 251, 256, 256, 261, 282, 257, 288, 233, 293, 228, 288], '#12151a').grs([222, 262, 226, 256, 250, 251, 256, 256, 261, 282, 257, 288, 233, 293, 228, 288, 222, 262], 2, 'rata'); P.bundar(236, 266, 5.6, '#4c5f6e', 1.6).bundar(247, 279, 5.6, '#4c5f6e', 1.6);
-    [[342, 322, 300, 312, 262, 318, 252, 327, 262, 336, 300, 334, 340, 346], [348, 346, 306, 338, 266, 344, 257, 353, 267, 362, 306, 358, 346, 370], [350, 370, 312, 364, 274, 370, 266, 378, 275, 387, 312, 382, 346, 392]].forEach(p => { P.isi(p, K.kulit).tutup([p[12], p[13], p[10], p[11], p[8], p[9], p[8] + 30, p[9] - 6, p[0], (p[1] + p[13]) / 2], K.kulitB, .9).grs(p, 2.8, 'rata', '#45251a'); });
-    P.isi([352, 316, 366, 340, 366, 372, 354, 398, 338, 396, 330, 366, 334, 330], K.kulit).grs([346, 314, 362, 336, 366, 366, 356, 396], 2.8, 'rata', '#45251a');
-    // gelangnya
-    [['#fbf7ec', 336, 404], ['#b8402f', 349, 408], ['#fbf7ec', 362, 407]].forEach(q => P.bundar(q[1], q[2], 8.4, q[0], 2));
+  // Gelang memamerkan HP (jiplakan js/gambar-hp.js, sudah dalam ruang panel). Layarnya diisi adegan film,
+  // manik merah di gelang ganti warna film yang dilaporkan, manik hijau warna film lain yang sudah tamat.
+  function pamerHp(P, l) {
+    const G = window.GambarHp; if (!G) return; const c = P.c, o = opsi(P, { tebal: .76 }), amp = Math.round(o.amp * 10) / 10;
+    const lain = window.Isi ? Isi.manik().filter(m => m.penuh && m.f.id !== l.f.id).map(m => m.f.manik[0]) : [], wf = l.f.manik ? l.f.manik[0] : null, wl = lain[0];
+    const palet = {}; if (wf) { palet.Mm = wf; palet.Mmb = campur(wf, '#1a0e0a', .45); } if (wl) { palet.Mh = wl; palet.Mhb = campur(wl, '#0a120c', .45); }
+    Rupa.lukis(c, G.isi || (G.isi = G.lapis.filter(q => q[1] !== 'garis')), o, null, palet);
+    const ly = G.lapis.find(q => q[0] === 'Lyr'), [x, y, a, w, h] = G.layar, g0 = l.gambar && l.gambar.length ? l.gambar[0] : l.f.gambar;
+    if (ly) { c.save(); c.clip(Rupa.jalur(ly, o.g, amp)); c.translate(x, y); c.rotate(a); P.foto(l.f, g0, -w / 2 - 3, -h / 2 - 3, w + 6, h + 6);
+      if (!P.G) { c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.moveTo(-w / 2, -h * .1); c.lineTo(w / 2, -h / 2); c.lineTo(w / 2, -h * .3); c.lineTo(-w / 2, h * .12); c.fill(); }
+      c.restore(); }
+    Rupa.lukis(c, G.garis || (G.garis = G.lapis.filter(q => q[1] === 'garis')), o);
   }
 
   // ---------- melukis satu panel ----------
@@ -210,7 +210,7 @@
   }
   const SEBUT = { senyum: 'tersenyum', ketawa: 'tertawa', mewek: 'menangis', bengong: 'bengong', mikir: 'mikir', merinding: 'merinding' };
   function tulisan(l, i) {
-    const f = l.f.judul; return l.tempat === 'bioskop' ? ['Gelang berdiri di depan bioskop yang memutar ' + f + '.', 'Dari belakang: Gelang menonton di kursi bioskop.', 'Kredit jalan. Muka Gelang ' + SEBUT[l.muka] + '.', 'Gelang mengetik di HP: ' + (l.kata || 'Barusan nonton ' + polos(l.f) + '!')][i]
+    const f = l.f.judul; return l.tempat === 'bioskop' ? ['Gelang berdiri di depan bioskop yang memutar ' + f + '.', 'Dari belakang: Gelang menonton di kursi bioskop.', 'Kredit jalan. Muka Gelang ' + SEBUT[l.muka] + '.', 'Gelang memamerkan layar HP-nya: ' + (l.kata || 'Barusan nonton ' + polos(l.f) + '!')][i]
       : ['Malam, jam sebelas kurang dua puluh. Satu film, habis itu tidur.', 'Dari belakang: Gelang menonton ' + f + ' di meja kamarnya.', 'Kredit jalan. Muka Gelang ' + SEBUT[l.muka] + '.', 'Jam empat pagi. Gelang: ' + (l.kata || 'Satu film lagi.')][i];
   }
   // pasang satu panel di halaman: pensil dulu, lalu dicat, lalu hidup

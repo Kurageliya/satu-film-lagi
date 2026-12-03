@@ -21,10 +21,13 @@
     Tokoh.badan.forEach(b => Tinta.bagian(c, b, op)); Tokoh.kepala(c, nama, op);
   }
   function pasak() { const p = el('div', 'pasak'); p.setAttribute('aria-hidden', 'true'); p.innerHTML = '<i></i><b></b><i></i>'; return p; }
-  function judul(id, teks, baris, warna) { const h = el('h2', 'judul-kuas'); h.id = id; h.append(el('span', 'tak-tampak', teks)); const cv = el('canvas'); cv.dataset.judul = baris; cv.dataset.warna = warna; cv.dataset.tebal = 25; cv.setAttribute('aria-hidden', 'true'); h.append(cv); h.pasang = () => Huruf.pasang(cv); return h; }
+  // judul bagian: huruf tebal biasa, seperti papan referensinya
+  function judul(id, teks) { const h = el('h2', 'judul', teks); h.id = id; h.pasang = () => { }; return h; }
+  // stiker bergerigi seperti cap rasa di kemasan
+  function stiker(teks, kecil, warna) { const s = el('div', 'stiker'), n = 22, p = []; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 41 : 50; p.push((50 + Math.cos(a) * r).toFixed(1) + ',' + (50 + Math.sin(a) * r).toFixed(1)); } s.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="' + p.join(' ') + '" fill="' + (warna || '#e8432e') + '" stroke="#141414" stroke-width="3.2" stroke-linejoin="round"/></svg>'; if (warna === '#ffc72c') s.style.color = '#141414'; const t = el('span'); if (kecil) t.append(el('small', '', kecil)); t.append(document.createTextNode(teks)); s.append(t); return s; }
   const asli = t => { const s = el('span', 'asli', t); s.lang = 'ja'; return s; };
   const tautan = (kls, teks, url, label) => { const a = el('a', kls, teks); a.href = url; a.target = '_blank'; a.rel = 'noopener'; if (label) a.setAttribute('aria-label', label); return a; };
   // cat masuk saat terlihat
   const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('masuk'); ob.unobserve(e.target); } }), { threshold: .4 });
-  window.Bingkai = { gambar, muka, pasak, judul, asli, tautan, amati: e => ob.observe(e), hurufSiap };
+  window.Bingkai = { gambar, muka, pasak, judul, stiker, asli, tautan, amati: e => ob.observe(e), hurufSiap };
 })();

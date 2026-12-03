@@ -19,9 +19,9 @@
     const kotak = cv.parentElement.getBoundingClientRect();
     W = kotak.width; H = kotak.height; D = Math.min(W < 760 ? 2 : 1.5, devicePixelRatio || 1); sempit = W < 760;
     cv.width = W * D; cv.height = H * D;
-    F = sempit ? { x: 14, y: 78, w: W - 28, h: H - 78 - 74 } : { x: Math.round(W * .052), y: 88, w: Math.round(W * .896), h: H - 88 - 62 };
-    const tinggi = sempit ? 1640 : 1200; S = F.h / tinggi;
-    OY = sempit ? -190 : 262; OX = 430 - (sempit ? .6 : .665) * F.w / S;
+    F = { x: 0, y: 0, w: W, h: H }; // gambar memenuhi kartu, sudutnya dibulatkan CSS
+    const tinggi = sempit ? 1300 : 1200; S = F.h / tinggi;
+    OY = sempit ? 150 : 262; OX = 430 - (sempit ? .5 : .6) * F.w / S;
   }
   const dunia = () => ({ x0: OX, x1: OX + F.w / S, y0: OY, y1: OY + F.h / S });
   // pasang matriks dunia pada kanvas; asal = pojok kertas (bukan bingkai)
@@ -147,9 +147,9 @@
       if (p2 < 1) { sapukan(p2); const k = sementara.getContext('2d'); k.globalCompositeOperation = 'source-over'; k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, sementara.width, sementara.height); warnaPenuh(k, t); k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = 'destination-in'; k.drawImage(topeng, 0, 0, sementara.width, sementara.height); c.drawImage(sementara, 0, 0); }
       else warnaPenuh(c, t);
     }
-    judul(c, p3, g);
+
     lampu(c, t, g);
-    bingkai(c, T);
+
     c.setTransform(1, 0, 0, 1, 0, 0);
     if (p3 > 0) document.documentElement.classList.add('sudah-dicat');
     if (TENANG) tampak = false;
@@ -168,3 +168,5 @@
     if (!TENANG) new IntersectionObserver(e => { tampak = e[e.length - 1].intersectionRatio > .12; if (tampak) mulaiGambar(); }, { threshold: [0, .12, .2] }).observe(cv);
   });
 })();
+// cap "SATU FILM LAGI" di kartu kuning
+(function () { const cv = document.getElementById('cap'); if (cv) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => Huruf.cap(cv, ['SATU FILM', 'LAGI'])); })();

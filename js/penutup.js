@@ -8,12 +8,10 @@
 
   const cv = el('canvas', 'adegan'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Dari belakang: dia duduk di pagar kayu malam-malam, menonton layar tancap di lapangan.');
   const blok = el('div', 'blok');
-  const h = el('h2', 'judul-kuas'); h.id = 'j-layar'; h.append(el('span', 'tak-tampak', 'Bingung nonton apa?')); const cj = el('canvas'); cj.dataset.judul = 'BINGUNG|NONTON|APA?'; cj.dataset.warna = '#efe9da'; cj.dataset.tebal = 25; cj.setAttribute('aria-hidden', 'true'); h.append(cj);
+  const h = el('h2', 'judul', 'Bingung nonton apa?'); h.id = 'j-layar';
   const btn = el('button', 'tombol', 'Pilihkan satu'); btn.type = 'button';
   const hasil = el('p', 'hasil'); hasil.setAttribute('aria-live', 'polite');
   blok.append(h, btn, hasil); sek.append(cv, blok);
-  const kaki = el('footer', 'kaki-situs'); kaki.append(el('p', '', 'Gambar adegan milik pembuat filmnya masing-masing.'), (() => { const a = el('a', '', 'Kembali ke atas'); a.href = '#atas'; return a; })()); sek.append(kaki);
-  Huruf.pasang(cj);
 
   const c = cv.getContext('2d');
   let W, H, d, S, OX, OY, latar, penonton, tokoh, layarK, sempit, siap = false, tampak = false, tik = -1, tokohT = -1;

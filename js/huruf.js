@@ -87,5 +87,21 @@
     }
     new IntersectionObserver((e, ob) => { if (e.some(x => x.isIntersecting)) { ob.disconnect(); requestAnimationFrame(jalan); } }, { threshold: .4 }).observe(cv);
   }
-  window.Huruf = { susun, tulis, pasang };
+  // huruf stiker: isi putih, garis hitam tebal, bayangan hitam bergeser
+  function stiker(ctx, S, o) {
+    const n = S.goresan.length, maju = o.maju == null ? 1 : o.maju, tebal = o.tebal || 26, L = S.goresan.map((p, i) => Tinta.goyang(Tinta.lentur(p, false), o.g || 0, o.amp == null ? 1 : o.amp)), t = i => Math.max(0, Math.min(1, maju * n - i));
+    [[o.geser || 9, '#141414', tebal + (o.tepi || 15)], [0, '#141414', tebal + (o.tepi || 15)], [0, o.warna || '#fff', tebal]].forEach(q => { ctx.save(); ctx.translate(q[0], q[0]); ctx.fillStyle = q[1]; L.forEach((l, i) => { if (t(i) > 0) Tinta.goresan(ctx, l, q[2], 'rata', t(i), i); }); ctx.restore(); });
+  }
+  // cap besar di kartu kuning
+  function cap(cv, baris, o) {
+    o = o || {}; const S = baris.map((b, i) => susun(b, 18, 51 + i * 23)), lebar = Math.max(...S.map(s => s.lebar)) + 80, tinggi = baris.length * 168 + 60;
+    let maju = 0, g = 0, mulai = 0;
+    function ukur() { const w = cv.clientWidth || 400, d = Math.min(2, devicePixelRatio || 1); cv.width = w * d; cv.height = w * d * tinggi / lebar; gambar(); }
+    function gambar() { const c = cv.getContext('2d'), s = cv.width / lebar; c.setTransform(s, 0, 0, s, 0, 0); c.clearRect(0, 0, lebar, tinggi); S.forEach((b, i) => { c.save(); c.translate(30 + (lebar - 80 - b.lebar) / 2, 22 + i * 168); c.rotate(-.035); stiker(c, b, { g, amp: 1.4, maju: Math.max(0, Math.min(1, maju * baris.length - i)), tebal: 28 }); c.restore(); }); }
+    cv.style.aspectRatio = lebar + ' / ' + tinggi; ukur(); addEventListener('resize', ukur);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { maju = 1; gambar(); return; }
+    let akhir = 0; const jalan = t => { if (!mulai) mulai = t; if (t - akhir > 82) { akhir = t; maju = Math.min(1, (t - mulai) / 1500); g = (g + 1) % 3; gambar(); } if (maju < 1) requestAnimationFrame(jalan); else { g = 0; gambar(); } };
+    new IntersectionObserver((e, ob) => { if (e.some(x => x.isIntersecting)) { ob.disconnect(); requestAnimationFrame(jalan); } }, { threshold: .3 }).observe(cv);
+  }
+  window.Huruf = { susun, tulis, pasang, stiker, cap };
 })();

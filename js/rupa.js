@@ -7,6 +7,7 @@
     siluet: '#1a1b28', P: '#2c2e38', Pb: '#1c1e26', T: '#f5f3ef', Tb: '#bcc5d4', S: '#f0c3a0', Sb: '#cc9576', J: '#3b4b8f', Jb: '#27346a',
     Ba: '#bdd2e0', Bp: '#ecdfd5', Bk: '#f6fafc', Bl: '#3f71c6', Bt: '#72afd9', Bu: '#5894c2', R: '#22242c', Rb: '#181a20',
     Gl: '#d3a688', Gt: '#a98f84', Bib: '#e3a78d', Put: '#f9f5f0', Abu: '#cbd1dc', Iris: '#46373a', Mul: '#7f4047', Lid: '#d4777b', garis: '#191a26',
+    Hp: '#24262c', Hpt: '#8e939c', Lyr: '#c3c9d0', Mk: '#f3e6cf', Mkb: '#d6c09f', Mm: '#c8402f', Mmb: '#8f2a20', Mh: '#4d8f5a', Mhb: '#2f6a3d',
   };
   function baca(s) { return s ? s.split(',').map(k => { const a = k.split(' '), n = a.length, o = new Float32Array(n); let x = 0, y = 0; for (let i = 0; i < n; i += 2) { x += +a[i]; y += +a[i + 1]; o[i] = x / 10; o[i + 1] = y / 10; } return o; }) : []; }
   // jalur disimpan per pose goyang, jadi melukisnya murah
